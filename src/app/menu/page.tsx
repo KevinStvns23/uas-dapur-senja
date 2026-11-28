@@ -159,7 +159,7 @@ export default function MenuPage() {
         />
       </Head>
 
-      <nav className="navbar">
+      <nav className="menu-navbar">
         <div className="logo">Dapur Senja</div>
         <ul className="nav-links">
           <li>

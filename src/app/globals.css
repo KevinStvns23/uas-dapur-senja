@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 * {
   margin: 0;
   padding: 0;
@@ -9,33 +11,6 @@ body {
   background-color: #f8f9fa;
   color: #333;
 }
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 1rem 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #333;
-  font-weight: bold;
-  transition: color 0.3s;
-@import "tailwindcss";
 
 @theme inline {
   --color-sun: #f28a1e;
@@ -53,9 +28,47 @@ body {
   --foreground: #171717;
 }
 
-.nav-links a.active,
-.nav-links a:hover {
-  color: #ff9800;
+/* Navbar khusus halaman Menu */
+.menu-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu-navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-navbar .nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.menu-navbar .nav-links a.active,
+.menu-navbar .nav-links a:hover {
+    color: #ff9800;
+}
+
+.menu-navbar .logo {
+    font-family: "Pacifico", cursive;
+    font-size: 2.2rem;
+    font-weight: normal;
+    color: #333;
+    cursor: pointer;
 }
 
 .menu-header {
@@ -226,6 +239,8 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-top: 1rem;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -676,6 +691,8 @@ body {
 .confirm-order-total strong {
   color: #d97706;
   font-size: 17px;
+}
+
 .main-navbar .container-xxl {
     min-height: 70px;
 }
@@ -906,4 +923,9 @@ body:has(.profile-page) {
 
 .profile-page header {
     min-height: 80px;
+}
+
+/* Halaman Menu tidak menggunakan navbar fixed */
+body:has(.menu-navbar) {
+    padding-top: 0;
 }
