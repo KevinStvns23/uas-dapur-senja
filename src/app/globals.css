@@ -35,6 +35,22 @@ body {
   color: #333;
   font-weight: bold;
   transition: color 0.3s;
+@import "tailwindcss";
+
+@theme inline {
+  --color-sun: #f28a1e;
+  --color-ember: #d9560b;
+  --color-leaf: #2e7d4f;
+  --color-forest: #173f2e;
+  --color-paper: #fffbf6;
+  --color-ink: #1e2a22;
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-dm);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
 }
 
 .nav-links a.active,
@@ -210,6 +226,29 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-top: 1rem;
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding-top: 70px;
+    font-family: var(--font-dm), Arial, Helvetica, sans-serif;
+    color: #333;
+    background-color: #f8f8f8;
+}
+
+/* Navbar utama */
+.main-navbar {
+    height: 70px;
+    padding: 0;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 1050;
 }
 
 .order-btn {
@@ -637,4 +676,234 @@ body {
 .confirm-order-total strong {
   color: #d97706;
   font-size: 17px;
+.main-navbar .container-xxl {
+    min-height: 70px;
+}
+
+.main-navbar .brand-logo {
+    font-family: "Pacifico", cursive;
+    font-size: 2.1rem;
+    font-weight: normal;
+    color: #333;
+    text-decoration: none;
+}
+
+.main-navbar .navbar-nav {
+    align-items: center;
+    gap: 26px;
+}
+
+.main-navbar .nav-link {
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.main-navbar .nav-link:hover {
+    color: #f28c00;
+}
+
+/* Navbar kedua */
+.sub-navbar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    z-index: 1040;
+    width: 100%;
+    height: 48px;
+    background-color: #fff8ef;
+    border-bottom: 1px solid #eee;
+}
+
+.sub-nav-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    gap: 35px;
+}
+
+.sub-nav-link {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 4px;
+    border-bottom: 2px solid transparent;
+    color: #555;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.sub-nav-link:hover,
+.sub-nav-link.active {
+    color: #f28c00;
+    border-bottom-color: #f28c00;
+}
+
+/* Jarak konten setelah navbar kedua */
+.page-with-subnavbar {
+    padding-top: 48px;
+}
+
+@media (max-width: 991.98px) {
+    .main-navbar {
+        height: auto;
+        min-height: 65px;
+    }
+
+    .main-navbar .container-xxl {
+        min-height: 65px;
+    }
+
+    .main-navbar .brand-logo {
+        font-size: 1.8rem;
+    }
+
+    .main-navbar .navbar-nav {
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 0 12px;
+    }
+
+    .main-navbar .nav-link {
+        padding: 12px 0;
+        border-top: 1px solid #eee;
+    }
+
+    .sub-navbar {
+        top: 65px;
+        height: 45px;
+    }
+
+    .sub-nav-menu {
+        gap: 25px;
+    }
+
+    .sub-nav-link {
+        font-size: 13px;
+    }
+
+    body {
+        padding-top: 65px;
+    }
+
+    .page-with-subnavbar {
+        padding-top: 45px;
+    }
+}
+
+.sub-nav-link:hover,
+.sub-nav-link.active {
+    color: #f28c00;
+    border-bottom-color: #f28c00;
+}
+
+/* Jarak konten setelah navbar kedua */
+.page-with-subnavbar {
+    padding-top: 48px;
+}
+
+@media (max-width: 991.98px) {
+    .main-navbar {
+        height: auto;
+        min-height: 65px;
+    }
+
+    .main-navbar .container-xxl {
+        min-height: 65px;
+    }
+
+    .main-navbar .brand-logo {
+        font-size: 1.8rem;
+    }
+
+    .main-navbar .navbar-nav {
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 0 12px;
+    }
+
+    .main-navbar .nav-link {
+        padding: 12px 0;
+        border-top: 1px solid #eee;
+    }
+
+    .sub-navbar {
+        top: 65px;
+        height: 45px;
+    }
+
+    .sub-nav-menu {
+        gap: 25px;
+    }
+
+    .sub-nav-link {
+        font-size: 13px;
+    }
+
+    body {
+        padding-top: 65px;
+    }
+
+    .page-with-subnavbar {
+        padding-top: 45px;
+    }
+}
+
+/* Khusus halaman Login dan Register */
+
+body:has(.auth-shell) {
+    padding-top: 0;
+    background-color: #fffbf6;
+}
+
+.auth-shell {
+    min-height: 100vh;
+}
+
+.auth-shell .auth-brand {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.auth-shell .auth-brand:hover {
+    color: #ffffff;
+}
+
+.auth-shell .auth-hero-title {
+    font-size: clamp(2.25rem, 3vw, 3rem);
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+.auth-shell .auth-footer-link {
+    color: #2e7d4f;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.auth-shell .auth-footer-link:hover {
+    color: #173f2e;
+}
+
+/* Perbaikan khusus halaman Profile */
+
+body:has(.profile-page) {
+    padding-top: 0 !important;
+    background-color: #fffbf6;
+}
+
+.profile-page {
+    min-height: 100vh;
+}
+
+.profile-page header a {
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.profile-page header {
+    min-height: 80px;
 }
