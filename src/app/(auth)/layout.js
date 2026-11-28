@@ -8,10 +8,12 @@ export const metadata = {
   description: "Masuk atau daftar akun Dapur Senja.",
 };
 
+
 export default function AuthLayout({ children }) {
   return (
-    <div className={`${bricolage.variable} ${dm.variable} min-h-screen bg-paper font-sans text-ink antialiased`}>
+    <div className="min-h-screen bg-paper font-sans text-ink antialiased">
       {children}
     </div>
   );
 }
+

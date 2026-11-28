@@ -64,21 +64,21 @@ export default function ProfilePage() {
     .split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
 
   return (
-    <div className="min-h-screen">
+    <div className="profile-page min-h-screen">
       <header className="border-b-4 border-sun bg-forest text-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-          <Link href="/" className="font-display text-xl font-bold tracking-tight">Dapur Senja</Link>
+        <div className="mx-auto flex max-w-[940px] items-center justify-between px-6 py-4">
+          <Link href="/" className="font-display text-xl font-bold tracking-tight text-white no-underline hover:text-white">Dapur Senja</Link>
           <Button variant="ghost" onClick={logout} className="!border-white/40 !py-2 text-white hover:!bg-white/10">
             Keluar
           </Button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-6 py-10">
+      <main className="mx-auto max-w-[940px] px-6 py-10">
         {!user && !status.text ? (
           <p className="text-ink/60" role="status">Memuat profil...</p>
         ) : (
-          <div className="grid gap-10 md:grid-cols-[240px_1fr]">
+          <div className="grid gap-[60px] md:grid-cols-[240px_minmax(0,1fr)]">
             <div className="flex flex-col items-center text-center md:items-start md:text-left">
               <div
                 aria-hidden="true"
@@ -86,8 +86,8 @@ export default function ProfilePage() {
               >
                 {initials}
               </div>
-              <h1 className="mt-6 font-display text-2xl font-bold text-forest">{user?.name}</h1>
-              <p className="mt-1 break-all text-ink/65">{user?.email}</p>
+              <h1 className="mt-4 font-display text-2xl font-bold text-forest">{user?.name}</h1>
+              <p className="mt-1 max-w-full break-words text-ink/65">{user?.email}</p>
             </div>
 
             <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-2xl border border-forest/15 bg-white p-6 md:p-8">

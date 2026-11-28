@@ -21,6 +21,8 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
 * {
     box-sizing: border-box;
 }
@@ -32,7 +34,7 @@ html {
 body {
     margin: 0;
     padding-top: 70px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-dm), Arial, Helvetica, sans-serif;
     color: #333;
     background-color: #f8f8f8;
 }
@@ -50,6 +52,8 @@ body {
   html {
     color-scheme: dark;
   }
+}
+
 .main-navbar .container-xxl {
     min-height: 70px;
 }
@@ -223,4 +227,61 @@ body {
     .page-with-subnavbar {
         padding-top: 45px;
     }
+}
+
+/* Khusus halaman Login dan Register */
+
+body:has(.auth-shell) {
+    padding-top: 0;
+    background-color: #fffbf6;
+}
+
+.auth-shell {
+    min-height: 100vh;
+}
+
+.auth-shell .auth-brand {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.auth-shell .auth-brand:hover {
+    color: #ffffff;
+}
+
+.auth-shell .auth-hero-title {
+    font-size: clamp(2.25rem, 3vw, 3rem);
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+.auth-shell .auth-footer-link {
+    color: #2e7d4f;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.auth-shell .auth-footer-link:hover {
+    color: #173f2e;
+}
+
+/* Perbaikan khusus halaman Profile */
+
+body:has(.profile-page) {
+    padding-top: 0 !important;
+    background-color: #fffbf6;
+}
+
+.profile-page {
+    min-height: 100vh;
+}
+
+.profile-page header a {
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.profile-page header {
+    min-height: 80px;
 }

@@ -30,7 +30,7 @@ export default function MainNavbar() {
                         <Nav.Link as={Link} href="/SistemBooking/reservasi">
                             Reservation
                         </Nav.Link>
-                        <Nav.Link as={Link} href="/account">
+                        <Nav.Link as={Link} href="/login">
                             Account
                         </Nav.Link>
                     </Nav>

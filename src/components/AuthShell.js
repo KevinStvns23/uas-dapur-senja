@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function AuthShell({ title, subtitle, footer, children }) {
   return (
-    <main className="min-h-screen lg:grid lg:grid-cols-[1.05fr_1fr]">
+    <main className="auth-shell min-h-screen lg:grid lg:grid-cols-[1.05fr_1fr]">
       <aside className="relative flex min-h-32 flex-col justify-between overflow-hidden bg-gradient-to-b from-sun via-[#f2701a] to-ember px-6 py-6 text-white lg:min-h-screen lg:px-14 lg:py-12">
         <svg
           aria-hidden="true"
@@ -15,7 +15,10 @@ export default function AuthShell({ title, subtitle, footer, children }) {
           <path d="M0 372 C150 322 260 360 380 336 S540 330 600 352 V400 H0Z" fill="#173f2e" />
         </svg>
 
-        <Link href="/" className="relative z-10 font-display text-2xl font-bold tracking-tight">
+        <Link
+          href="/"
+          className="auth-brand relative z-10 font-display text-2xl font-bold tracking-tight"
+        >
           Dapur Senja
         </Link>
 
