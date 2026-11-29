@@ -94,7 +94,7 @@ export default async function DetailMenu({ params }: { params: Promise<{ id: str
                 </p>
               </div>
               
-              <OrderButton itemName={menu.name} />
+              <OrderButton id={menu.id} name={menu.name} price={menu.price} />
             </div>
           </div>
         </div>

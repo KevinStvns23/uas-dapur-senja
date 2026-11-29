@@ -1,12 +1,12 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import styles from "./bookingConfirmation.module.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import MainNavbar from "@/app/components/MainNavbar";
 
-export default function BookingConfirmation() {
+function BookingConfirmationContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -143,7 +143,7 @@ export default function BookingConfirmation() {
 
           <div className={styles.buttons}>
             <button className={styles.submit} onClick={handleSubmit} disabled={loading || saved || !nama || !tanggal || !jam}>
-              {loading ? "Menyimpan...": saved? "Booking berhasil!" : "Confirm"}
+              {loading ? "Menyimpan..." : saved ? "Booking berhasil!" : "Confirm"}
             </button>
 
             <button className={styles.cancel} onClick={() => router.push("/SistemBooking/booking?${searchParams.toString()}")} disabled={loading}>Kembali</button>
@@ -152,5 +152,13 @@ export default function BookingConfirmation() {
         </div>
       </main>
     </>
+  );
+}
+
+export default function BookingConfirmation() {
+  return (
+    <Suspense fallback={<div style={{ textAlign: "center", padding: "2rem" }}>Memuat konfirmasi...</div>}>
+      <BookingConfirmationContent />
+    </Suspense>
   );
 }
