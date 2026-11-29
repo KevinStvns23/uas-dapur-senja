@@ -63,7 +63,7 @@ export default function Reservasi() {
               {loading ? "Menyimpan..." : "Reservasi"}
           </button>
 
-            <button type="button" className={`${styles.cancel} ${styles.circleX}`} onClick={() => router.push("/home")} disabled={loading}> Cancel</button>
+            <button type="button" className={`${styles.cancel} ${styles.circleX}`} onClick={() => router.push("/")} disabled={loading}> Cancel</button>
           </div>
         </form>
         {pesan && <p>{pesan}</p>}
