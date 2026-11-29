@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -5,6 +6,15 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  name      String
+  rating    Int
+  tags      String
+  text      String
+  createdAt DateTime @default(now())
 }
 
 model Menu {

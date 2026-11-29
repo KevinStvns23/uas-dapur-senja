@@ -24,7 +24,7 @@ export default function MainNavbar() {
                         <Nav.Link as={Link} href="/menu">
                             Menu
                         </Nav.Link>
-                        <Nav.Link as={Link} href="/promo">
+                        <Nav.Link as={Link} href="/promotions">
                             Promo & Info
                         </Nav.Link>
                         <Nav.Link as={Link} href="/SistemBooking/reservasi">

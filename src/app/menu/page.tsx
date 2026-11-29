@@ -171,10 +171,10 @@ export default function MenuPage() {
             </Link>
           </li>
           <li>
-            <Link href="/promo">Promo & Info</Link>
+            <Link href="/promotions">Promo & Info</Link>
           </li>
           <li>
-            <Link href="/booking">Reservation</Link>
+            <Link href="/SistemBooking/reservasi">Reservation</Link>
           </li>
           <li>
             <Link href="/profile">Account</Link>

@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+
 import {
   Bricolage_Grotesque,
   DM_Sans,
@@ -7,6 +8,7 @@ import {
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
+import SmoothScroll from "./SmoothScroll";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -49,7 +51,11 @@ export default function RootLayout({
         />
       </head>
 
-      <body>{children}</body>
+      <body>
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
+      </body>
     </html>
   );
 }
