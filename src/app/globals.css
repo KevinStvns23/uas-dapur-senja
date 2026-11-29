@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
+/* Jangan reset margin/padding/font untuk semua elemen.
+   Tailwind memakai utility seperti px-6, mt-4, dan space-y-5.
+   Reset global seperti ini menimpa utility tersebut. */
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
 body {
