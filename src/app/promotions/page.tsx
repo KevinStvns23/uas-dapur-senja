@@ -99,7 +99,7 @@ export default function PromotionsPage() {
           <li><Link href="/">Home</Link></li>
           <li><Link href="/menu">Menu</Link></li>
           <li><Link href="/promotions" className="active">Promo & Info</Link></li>
-          <li><Link href="/reservation">Reservation</Link></li>
+          <li><Link href="/SistemBooking/reservasi">Reservation</Link></li>
           <li><Link href="/login">Account</Link></li>
         </ul>
       </nav>
