@@ -2,7 +2,20 @@
 
 import { useState, useEffect } from "react";
 
-export default function OrderButton({ itemName }: { itemName: string }) {
+interface OrderButtonProps {
+  id: number;
+  name: string;
+  price: number;
+}
+
+interface OrderItem {
+  id: number;
+  name: string;
+  price: number;
+  qty: number;
+}
+
+export default function OrderButton({ id, name, price }: OrderButtonProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
   const [showToast, setShowToast] = useState(false);
@@ -19,12 +32,21 @@ export default function OrderButton({ itemName }: { itemName: string }) {
 
   const handleOrder = () => {
     setIsClicked(true);
-    const savedOrders = localStorage.getItem("restaurantOrders");
-    const currentTotal = savedOrders ? parseInt(savedOrders, 10) : 0;
-    const newTotal = currentTotal + 1;
-    
+
+    const savedItems = localStorage.getItem("restaurantOrderItems");
+    let updatedItems: OrderItem[] = savedItems ? JSON.parse(savedItems) : [];
+
+    const existingIndex = updatedItems.findIndex((item) => item.id === id);
+    if (existingIndex > -1) {
+      updatedItems[existingIndex].qty += 1;
+    } else {
+      updatedItems.push({ id, name, price, qty: 1 });
+    }
+
+    const newTotal = updatedItems.reduce((sum, item) => sum + item.qty, 0);
+    localStorage.setItem("restaurantOrderItems", JSON.stringify(updatedItems));
     localStorage.setItem("restaurantOrders", newTotal.toString());
-    
+
     setTimeout(() => {
       setIsClicked(false);
       setShowToast(true);
@@ -95,7 +117,7 @@ export default function OrderButton({ itemName }: { itemName: string }) {
         </div>
         <div>
           <p style={{ margin: 0, fontWeight: "bold", fontSize: "15px", color: "#fff" }}>Berhasil Ditambahkan!</p>
-          <p style={{ margin: 0, fontSize: "13px", color: "#d1d5db" }}>{itemName} masuk ke pesanan Anda.</p>
+          <p style={{ margin: 0, fontSize: "13px", color: "#d1d5db" }}>{name} masuk ke pesanan Anda.</p>
         </div>
       </div>
     </>
